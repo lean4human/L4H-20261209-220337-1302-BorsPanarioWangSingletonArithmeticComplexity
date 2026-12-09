@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220337-1302-BorsPanarioWangSingletonArithmeticComplexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that\n\n$$\\liminf_{m\\to\\infty}\\frac{\\mathrm{AC}(T_m)}{(\\log m)^2/\\log\\log m}>0.$$",
+          "title": "Arithmetic complexity of singleton partitions (Bors–Panario–Wang, Question 6.3.1)",
+          "value": "Remark 3.3.6 gives an upper bound asymptotic to $(\\log m)^2/(2\\log\\log m)$ along primorials. The question asks whether this scale gives a uniform eventual lower bound up to a positive constant over all moduli."
+        },
+        "zh": {
+          "statement": "证明或否证下列不等式。\n\n$$\\liminf_{m\\to\\infty}\\frac{\\mathrm{AC}(T_m)}{(\\log m)^2/\\log\\log m}>0.$$",
+          "title": "单点划分的算术复杂度（Bors–Panario–Wang 问题 6.3.1）",
+          "value": "沿素数阶乘模数，注记 3.3.6 给出的上界渐近等于 $(\\log m)^2/(2\\log\\log m)$。原题询问这一尺度乘上某个正常数，能否成为所有充分大模数的统一下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexander Bors",
+          "Daniel Panario",
+          "Qiang Wang"
+        ],
+        "locator": "§6.3, Question 6.3.1, p. 189 (printed and PDF). The same question appears in Remark 3.3.6, pp. 50–51. Definition 1.5(1)–(4), pp. 10–11, defines the spanning congruences and arithmetic complexity.",
+        "path": "README.md",
+        "prior_credit": "Bors, Panario and Wang pose the question in arXiv:2304.00181v1. Their Remark 3.3.6 gives an upper bound whose order on primorial moduli motivates the question. The cited fixed TrureTuring declaration proves the full affirmative proposition.",
+        "revision": "ed5cfd74bb6df08bd00a6586fcbe9fe2e354ac0c",
+        "sha256": "d9a48003a2d17b8c1f5ef040fc6793bba56bfdc4974bab5d19af437a1b4396c6"
+      },
+      "state": "preparing",
+      "target_digest": "b95f0843b807aaedc6765b6f0136bff053707db4dff4e065bd27a0e1812b9ee3"
+    }
+  }
 }
