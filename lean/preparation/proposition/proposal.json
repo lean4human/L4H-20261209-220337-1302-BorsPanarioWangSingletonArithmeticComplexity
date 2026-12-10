@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, let $T_m$ be the partition of $\\mathbb{Z}/m\\mathbb{Z}$ into singletons.",
+      "id": "singleton-partition",
+      "lean_fragment": "def BorsPanarioWang631.SpansTrivial {m K : ℕ}\n    (c : Fin K → BorsPanarioWang631.MCongruence m) : Prop :=\n  ∀ x y : ℕ, x < m → y < m → (∀ j, (c j).Holds x ↔ (c j).Holds y) → x = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $m$-congruence is a test $x\\equiv b\\pmod a$ with $a,b\\in\\mathbb{Z}$, $a\\ge 1$ and $a\\mid m$.",
+      "id": "congruence-tests",
+      "lean_fragment": "structure BorsPanarioWang631.MCongruence (m : ℕ) where\n  a : ℕ\n  b : ℤ\n  one_le : 1 ≤ a\n  dvd : a ∣ m\n\n/-- Test a congruence on a standard representative. -/\ndef BorsPanarioWang631.MCongruence.Holds {m : ℕ}\n    (c : BorsPanarioWang631.MCongruence m) (x : ℕ) : Prop :=\n  (x : ℤ) ≡ c.b [ZMOD (c.a : ℤ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\mathrm{AC}(T_m)$ to be the least nonnegative integer $K$ for which there is a family of $K$ such tests with the following property.",
+      "id": "minimum-size",
+      "lean_fragment": "noncomputable def BorsPanarioWang631.acTrivial (m : ℕ) : ℕ :=\n  sInf {K : ℕ | ∃ c : Fin K → BorsPanarioWang631.MCongruence m,\n    BorsPanarioWang631.SpansTrivial c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any distinct $x,y\\in\\{0,\\ldots,m-1\\}$, some test holds for exactly one of $x,y$.",
+      "id": "separation",
+      "lean_fragment": "def BorsPanarioWang631.SpansTrivial {m K : ℕ}\n    (c : Fin K → BorsPanarioWang631.MCongruence m) : Prop :=\n  ∀ x y : ℕ, x < m → y < m → (∀ j, (c j).Holds x ↔ (c j).Holds y) → x = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the lower limit, $m$ ranges over the positive integers and $\\log$ is the natural logarithm.",
+      "id": "index-and-logarithm",
+      "lean_fragment": "    (fun m : ℕ =>\n      (((BorsPanarioWang631.acTrivial m : ℝ) /\n        (Real.log m ^ 2 / Real.log (Real.log m)) : ℝ) : EReal))\n    Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that\n\n$$\\liminf_{m\\to\\infty}\\frac{\\mathrm{AC}(T_m)}{(\\log m)^2/\\log\\log m}>0.$$",
+      "id": "strictly-positive-liminf",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  0 < Filter.liminf\n    (fun m : ℕ =>\n      (((BorsPanarioWang631.acTrivial m : ℝ) /\n        (Real.log m ^ 2 / Real.log (Real.log m)) : ℝ) : EReal))\n    Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed5cfd74bb6df08bd00a6586fcbe9fe2e354ac0c",
+  "reading": {
+    "en": {
+      "contribution": "The formalization characterizes the generating property by pairwise separation, takes the natural minimum of feasible family sizes, and uses an extended-real lower limit of real ratios.",
+      "credit": "Alexander Bors, Daniel Panario and Qiang Wang posed the question in arXiv:2304.00181v1, Remark 3.3.6 and Question 6.3.1. The fixed TrureTuring declaration supplies the affirmative resolution.",
+      "motivation": "Remark 3.3.6 gives an upper bound of the displayed order along primorial moduli. Question 6.3.1 asks whether a positive multiple of that scale is an eventual lower bound over all positive integer moduli.",
+      "statement": "Prove or disprove that\n\n$$\\liminf_{m\\to\\infty}\\frac{\\mathrm{AC}(T_m)}{(\\log m)^2/\\log\\log m}>0.$$",
+      "title": "Arithmetic complexity of singleton partitions (Bors–Panario–Wang, Question 6.3.1)"
+    },
+    "zh": {
+      "contribution": "形式化以同余检验对不同代表元的分离性刻画生成单点划分的条件，取可行检验数中的最小值，并在扩展实数中取实数比值的下极限。",
+      "credit": "Alexander Bors、Daniel Panario 与 Qiang Wang 在 arXiv:2304.00181v1 的注记 3.3.6 和问题 6.3.1 提出此问。固定的 TrureTuring 声明给出完整肯定解答。",
+      "motivation": "注记 3.3.6 给出的上界沿素数阶乘具有题面分母的量级。问题 6.3.1 询问该尺度乘上某个正常数，能否成为所有充分大正整数模数的下界。",
+      "statement": "证明或否证下列不等式。\n\n$$\\liminf_{m\\to\\infty}\\frac{\\mathrm{AC}(T_m)}{(\\log m)^2/\\log\\log m}>0.$$",
+      "title": "单点划分的算术复杂度（Bors–Panario–Wang 问题 6.3.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220337-1302-BorsPanarioWangSingletonArithmeticComplexity",
+  "review_scope": {
+    "boundary_cases": "The sole representative for modulus one permits zero tests. The finitely many initial values affected by total real operations in Lean are irrelevant to atTop.",
+    "correspondence": {
+      "conclusion": "The fixed target asserts strict positivity of the lower limit over the positive integers tending to infinity, using the exact displayed scale.",
+      "correspondence": "Truth-vector separation gives precisely the singleton partition. The natural infimum of feasible sizes computes AC(T_m), and real logarithms encode the normalization.",
+      "definitions": "Definition 1.5 and its lead-in specify positive divisor moduli, integer residues, truth-vector blocks and the least spanning family size.",
+      "hypotheses": "The original modulus is a positive integer. Each test has a positive modulus dividing it and the representatives range from zero to m minus one.",
+      "reviewer": "site-review-qvkN9f_rdKlSv1UahOFKhvmoZvplySPtCoAY4e1YqiU",
+      "scope": "The result covers all positive integer moduli. The primorial calculation motivates the scale, and the full affirmative resolution is attributed to the fixed TrureTuring theorem.",
+      "source_statement": "Question 6.3.1 on p. 189 asks whether the lower limit of the complexity ratio is strictly positive. Remark 3.3.6 on p. 51 states the same question."
+    },
+    "dependencies": "Mathlib supplies integer congruence, the natural infimum, real logarithms and the extended-real filter lower limit. The solution cites the fixed TrureTuring theorem.",
+    "domains": "The modulus, representatives, family sizes and test moduli use natural numbers in Lean. Residues are integers, the ratio is real, and the lower limit is extended real.",
+    "nonvacuity": "For positive m, using one test modulo m for each standard representative separates all residues. The natural infimum is thus a genuine minimum.",
+    "preparer": "site-publication-ed5cfd74bb6df08bd00a6586fcbe9fe2e354ac0c",
+    "reviewer": "site-review-qvkN9f_rdKlSv1UahOFKhvmoZvplySPtCoAY4e1YqiU",
+    "source_sha256": "d9a48003a2d17b8c1f5ef040fc6793bba56bfdc4974bab5d19af437a1b4396c6",
+    "target_digest": "b95f0843b807aaedc6765b6f0136bff053707db4dff4e065bd27a0e1812b9ee3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexander Bors",
+      "Daniel Panario",
+      "Qiang Wang"
+    ],
+    "locator": "§6.3, Question 6.3.1, p. 189 (printed and PDF). The same question appears in Remark 3.3.6, pp. 50–51. Definition 1.5(1)–(4), pp. 10–11, defines the spanning congruences and arithmetic complexity.",
+    "path": "README.md",
+    "prior_credit": "Bors, Panario and Wang pose the question in arXiv:2304.00181v1. Their Remark 3.3.6 gives an upper bound whose order on primorial moduli motivates the question. The cited fixed TrureTuring declaration proves the full affirmative proposition.",
+    "revision": "ed5cfd74bb6df08bd00a6586fcbe9fe2e354ac0c",
+    "sha256": "d9a48003a2d17b8c1f5ef040fc6793bba56bfdc4974bab5d19af437a1b4396c6"
+  },
+  "source_digest": "d9a48003a2d17b8c1f5ef040fc6793bba56bfdc4974bab5d19af437a1b4396c6",
+  "sources": {
+    "README.md": {
+      "sha256": "d9a48003a2d17b8c1f5ef040fc6793bba56bfdc4974bab5d19af437a1b4396c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\n/-- A congruence with a positive modulus dividing m and an integer residue. -/\nstructure BorsPanarioWang631.MCongruence (m : ℕ) where\n  a : ℕ\n  b : ℤ\n  one_le : 1 ≤ a\n  dvd : a ∣ m\n\n/-- Test a congruence on a standard representative. -/\ndef BorsPanarioWang631.MCongruence.Holds {m : ℕ}\n    (c : BorsPanarioWang631.MCongruence m) (x : ℕ) : Prop :=\n  (x : ℤ) ≡ c.b [ZMOD (c.a : ℤ)]\n\n/-- Each nonempty class of representatives with the same truth values is a singleton. -/\ndef BorsPanarioWang631.SpansTrivial {m K : ℕ}\n    (c : Fin K → BorsPanarioWang631.MCongruence m) : Prop :=\n  ∀ x y : ℕ, x < m → y < m → (∀ j, (c j).Holds x ↔ (c j).Holds y) → x = y\n\n/-- The least size of a family spanning the singleton partition for positive m. -/\nnoncomputable def BorsPanarioWang631.acTrivial (m : ℕ) : ℕ :=\n  sInf {K : ℕ | ∃ c : Fin K → BorsPanarioWang631.MCongruence m,\n    BorsPanarioWang631.SpansTrivial c}\n\n/-- The affirmative proposition in Bors–Panario–Wang, Question 6.3.1. -/\ndef wishpool_target_prop : Prop :=\n  0 < Filter.liminf\n    (fun m : ℕ =>\n      (((BorsPanarioWang631.acTrivial m : ℝ) /\n        (Real.log m ^ 2 / Real.log (Real.log m)) : ℝ) : EReal))\n    Filter.atTop\n",
+    "state": "preparing",
+    "target_digest": "b95f0843b807aaedc6765b6f0136bff053707db4dff4e065bd27a0e1812b9ee3"
+  },
+  "target_id": "proposition"
+}

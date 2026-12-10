@@ -24,6 +24,30 @@
           "value": "沿素数阶乘模数，注记 3.3.6 给出的上界渐近等于 $(\\log m)^2/(2\\log\\log m)$。原题询问这一尺度乘上某个正常数，能否成为所有充分大模数的统一下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The sole representative for modulus one permits zero tests. The finitely many initial values affected by total real operations in Lean are irrelevant to atTop.",
+        "correspondence": {
+          "conclusion": "The fixed target asserts strict positivity of the lower limit over the positive integers tending to infinity, using the exact displayed scale.",
+          "correspondence": "Truth-vector separation gives precisely the singleton partition. The natural infimum of feasible sizes computes AC(T_m), and real logarithms encode the normalization.",
+          "definitions": "Definition 1.5 and its lead-in specify positive divisor moduli, integer residues, truth-vector blocks and the least spanning family size.",
+          "hypotheses": "The original modulus is a positive integer. Each test has a positive modulus dividing it and the representatives range from zero to m minus one.",
+          "reviewer": "site-review-qvkN9f_rdKlSv1UahOFKhvmoZvplySPtCoAY4e1YqiU",
+          "scope": "The result covers all positive integer moduli. The primorial calculation motivates the scale, and the full affirmative resolution is attributed to the fixed TrureTuring theorem.",
+          "source_statement": "Question 6.3.1 on p. 189 asks whether the lower limit of the complexity ratio is strictly positive. Remark 3.3.6 on p. 51 states the same question."
+        },
+        "dependencies": "Mathlib supplies integer congruence, the natural infimum, real logarithms and the extended-real filter lower limit. The solution cites the fixed TrureTuring theorem.",
+        "domains": "The modulus, representatives, family sizes and test moduli use natural numbers in Lean. Residues are integers, the ratio is real, and the lower limit is extended real.",
+        "evidence": {
+          "audit_sha256": "2f10d3eca3f1ebeb434f5daf0de983e244b53615206a9a24886d2a3a8c1c0c87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3e48ba6b22f5964cedcd150b818a0f2eb43051432aaf76ffcfde9b8cb4c136e"
+        },
+        "nonvacuity": "For positive m, using one test modulo m for each standard representative separates all residues. The natural infimum is thus a genuine minimum.",
+        "preparer": "site-publication-ed5cfd74bb6df08bd00a6586fcbe9fe2e354ac0c",
+        "reviewer": "site-review-qvkN9f_rdKlSv1UahOFKhvmoZvplySPtCoAY4e1YqiU",
+        "source_sha256": "d9a48003a2d17b8c1f5ef040fc6793bba56bfdc4974bab5d19af437a1b4396c6",
+        "target_digest": "b95f0843b807aaedc6765b6f0136bff053707db4dff4e065bd27a0e1812b9ee3"
+      },
       "source": {
         "authors": [
           "Alexander Bors",
@@ -36,7 +60,7 @@
         "revision": "ed5cfd74bb6df08bd00a6586fcbe9fe2e354ac0c",
         "sha256": "d9a48003a2d17b8c1f5ef040fc6793bba56bfdc4974bab5d19af437a1b4396c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b95f0843b807aaedc6765b6f0136bff053707db4dff4e065bd27a0e1812b9ee3"
     }
   }

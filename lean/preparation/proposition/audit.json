@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For m = 1 the only representative is zero. That singleton forms the unique block, even for an empty test family.",
+      "clause": "singleton-partition",
+      "conclusion": "If full agreement implies equality, every nonempty class of equal truth vectors is a singleton. This gives exactly T_m.",
+      "definitions": "The standard representatives identify the quotient with the naturals below m. The classes of agreement for the tests are precisely the blocks.",
+      "dependencies": "The target uses the natural order for the representative bounds and integer residue tests for the block equivalence relation.",
+      "hypotheses": "Positivity of m governs the source definition. The extra Lean index zero lies outside every sufficiently late tail.",
+      "nonvacuity": "For positive m every residue class occurs exactly once in the representative range. A test modulo m for each representative separates them.",
+      "quantifiers": "Definition 1.5 fixes an arbitrary positive integer m. Lean ranges over all natural representatives x and y strictly below m.",
+      "scope_and_credit": "Bors, Panario and Wang specify T_m in Remark 3.3.6 and §6.3. The rooted-tree partitions motivate their question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one is allowed and gives a constant true test. Negative and unreduced residues b are also allowed.",
+      "clause": "congruence-tests",
+      "conclusion": "For each representative x the predicate holds exactly when x is congruent to b modulo a. Families of these predicates determine the blocks.",
+      "definitions": "A positive integer modulus is a natural with one_le. The residue b remains an integer, and Holds uses integer ModEq.",
+      "dependencies": "Int.ModEq supplies the congruence predicate on integer casts. The natural fields impose positivity and divisibility.",
+      "hypotheses": "The fields one_le and dvd express a ≥ 1 and a ∣ m. Casting the natural modulus to an integer preserves its divisibility condition.",
+      "nonvacuity": "The modulus a = m satisfies both constraints for positive m. For example, b can be any representative of a class.",
+      "quantifiers": "Every member of a chosen family has its own modulus a and residue b. The family is existentially quantified at a fixed m and K.",
+      "scope_and_credit": "The lead-in to Definition 1.5 defines these tests. In parts (1) and (4) the logical signs specify a block for a fixed family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source permits K = 0. In Lean the empty family indexed by Fin 0 witnesses feasibility for m = 1.",
+      "clause": "minimum-size",
+      "conclusion": "The selected value is the least feasible number of tests. It is AC(T_m) in the numerator of Question 6.3.1.",
+      "definitions": "The natural infimum of a nonempty set of sizes is its least member. The finite index type Fin K gives exactly K test positions.",
+      "dependencies": "The minimum uses Mathlib natural infimum. Membership in the set depends on the criterion SpansTrivial.",
+      "hypotheses": "The partition to be generated is fixed as T_m. Every member of the witnessing family obeys the restrictions of an m-congruence.",
+      "nonvacuity": "For positive m the family of all m equality tests supplies the admissible size K = m, so the natural minimum is attained.",
+      "quantifiers": "The feasible set includes each natural K for which there exists a family indexed by Fin K satisfying SpansTrivial.",
+      "scope_and_credit": "Definition 1.5(2)–(3) defines this minimum for arithmetic partitions. The source specializes it to T_m for Question 6.3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal inputs always agree. When m = 1 there are no distinct pairs, so zero tests suffice.",
+      "clause": "separation",
+      "conclusion": "The implication in SpansTrivial is classically equivalent to requiring a differing test for each distinct pair. Thus every nonempty block is a singleton.",
+      "definitions": "An equivalence of the two Holds propositions means that test j takes the same truth value. Disagreement means exactly one Holds proposition is true.",
+      "dependencies": "Classical logic converts failure of universal agreement into a differing test. Definition 1.5(1) identifies blocks with signed systems.",
+      "hypotheses": "Both representatives have type ℕ and are strictly below m, giving exactly the representative domain from Definition 1.5.",
+      "nonvacuity": "For any distinct representatives x and y, the test for residue x modulo m holds at x and fails at y.",
+      "quantifiers": "For the chosen family and every pair x and y of bounded representatives, agreement at every index forces equality.",
+      "scope_and_credit": "Definition 1.5(1)–(2) gives the spanning condition. The frozen manuscript states its pairwise form for the singleton partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real operations are total in Lean. The index zero and any exceptional small values occur in a finite initial segment.",
+      "clause": "index-and-logarithm",
+      "conclusion": "The Lean sequence agrees with the source ratio on the whole tail m ≥ 3, so its lower limit is the same.",
+      "definitions": "Real.log is natural logarithm. Real.log (Real.log m) is its iterated application, and Real.log m ^ 2 squares the first logarithm.",
+      "dependencies": "Mathlib supplies real logarithms, real division, the embedding into EReal and the natural atTop filter.",
+      "hypotheses": "The denominator is defined and strictly positive for every integer m at least three. The original question imposes no further restriction on large m.",
+      "nonvacuity": "There are arbitrarily large positive integer moduli. The denominator is positive on a cofinal tail and AC(T_m) is a finite count there.",
+      "quantifiers": "The natural atTop filter indexes all integer moduli tending to infinity. Restricting to positive moduli gives the same tails.",
+      "scope_and_credit": "Remark 3.3.6 and §6.3 specify the unrestricted modulus and denominator. The primorial bound supplies the motivation for the scale.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A lower limit equal to zero fails the strict comparison. A lower limit equal to positive infinity satisfies it.",
+      "clause": "strictly-positive-liminf",
+      "conclusion": "The expression 0 < Filter.liminf is the affirmative answer to the original question with the same strict inequality and zero threshold.",
+      "definitions": "The numerator casts the minimal number of separating tests to the reals. It is divided by the full scale (log m)²/log(log m).",
+      "dependencies": "Mathlib defines the EReal lower limit. The fixed TrureTuring result proves this proposition after transport of the minimum definition.",
+      "hypotheses": "The displayed proposition has no further hypotheses. Positivity of m and the constraints on the tests are accounted for in the defining clauses.",
+      "nonvacuity": "Every sufficiently large m has a finite real ratio with positive denominator. The lower limit condition requires an eventual positive lower bound.",
+      "quantifiers": "The lower limit ranges over the full tail of positive integer moduli, including every sufficiently large composite or prime modulus.",
+      "scope_and_credit": "The paper authors pose the question on pp. 51 and 189. The fixed TrureTuring declaration proves the full affirmative proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3e48ba6b22f5964cedcd150b818a0f2eb43051432aaf76ffcfde9b8cb4c136e",
+  "repository": "lean4human/L4H-20261209-220337-1302-BorsPanarioWangSingletonArithmeticComplexity",
+  "reviewer_operation": "site-review-qvkN9f_rdKlSv1UahOFKhvmoZvplySPtCoAY4e1YqiU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Definition 1.5 account for the representative domain, the integer congruences and their sign systems, the pairwise separation criterion, and the minimum of feasible sizes. Remark 3.3.6 and Question 6.3.1 determine the natural-index lower limit, the normalization, and the strict inequality. Every mathematical clause is mapped to the frozen Lean bytes and checked in both decoded publication translations.",
+  "source_digest": "d9a48003a2d17b8c1f5ef040fc6793bba56bfdc4974bab5d19af437a1b4396c6",
+  "target_id": "proposition"
+}
